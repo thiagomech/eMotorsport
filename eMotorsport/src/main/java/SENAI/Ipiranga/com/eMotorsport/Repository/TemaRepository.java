@@ -9,7 +9,7 @@ import SENAI.Ipiranga.com.eMotorsport.Model.Tema;
 
 @Repository
 public interface TemaRepository extends JpaRepository<Tema, Long> {
-	public List<Tema>findAllByObservacaoContainingIgnoreCase(String observacao);
+	public List<Tema>findAllByTipoContainingIgnoreCase(String observacao);
 	public List<Tema> findById(long id);
 	
 }
