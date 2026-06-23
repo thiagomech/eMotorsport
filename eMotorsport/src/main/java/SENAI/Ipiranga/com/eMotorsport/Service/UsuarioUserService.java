@@ -26,7 +26,7 @@ public class UsuarioUserService {
 	
 	public Optional<UsuarioLogin> Logar (Optional<UsuarioLogin>user){
 		BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-		Optional<UsuarioLogin> usuarioLogin = repository.findByName(user.get().getUsuario());
+		Optional<UsuarioLogin> usuarioLogin = repository.findByNome(user.get().getUsuario());
 		if(usuarioLogin.isPresent()) {
 				if(encoder.matches(user.get().getSenha(), user.get().getSenha())) {
 					String autentic = user.get().getNome()+":"+user.get().getSenha();

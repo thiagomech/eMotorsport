@@ -1,4 +1,4 @@
-package SENAI.Ipiranga.com.eMotorsport.Repository;
+/*package SENAI.Ipiranga.com.eMotorsport.Repository;
 
 import java.util.List;
 import java.util.Optional;
@@ -14,4 +14,4 @@ public interface UsuarioPilotoRepository extends JpaRepository<SENAI.Ipiranga.co
 	public List<UsuarioPiloto>findAllByNomeContainingIgnoreCase(String nome);
 	public Optional<UsuarioPiloto> findByNickAndSenha(String Nick, String senha);
 	public Optional<UsuarioPiloto> findByNick(String Nick);
-}
+}*/

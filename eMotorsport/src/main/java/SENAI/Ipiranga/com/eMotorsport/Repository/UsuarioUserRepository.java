@@ -12,6 +12,6 @@ import SENAI.Ipiranga.com.eMotorsport.Model.UsuarioPiloto;
 @Repository
 public interface UsuarioUserRepository extends JpaRepository<SENAI.Ipiranga.com.eMotorsport.Model.UsuarioLogin, Long>{
 	public List<UsuarioLogin>findAllByNomeContainingIgnoreCase(String nome);
-	public Optional<UsuarioLogin> findByNameAndSenha(String Name, String senha);
-	public Optional<UsuarioLogin> findByName(String Name);
+	public Optional<UsuarioLogin> findByNomeAndSenha(String Nome, String senha);
+	public Optional<UsuarioLogin> findByNome(String Nome);
 }

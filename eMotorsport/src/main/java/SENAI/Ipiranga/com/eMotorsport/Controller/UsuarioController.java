@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import SENAI.Ipiranga.com.eMotorsport.Model.UsuarioLogin;
 import SENAI.Ipiranga.com.eMotorsport.Model.UsuarioPiloto;
-import SENAI.Ipiranga.com.eMotorsport.Repository.UsuarioPilotoRepository;
+import SENAI.Ipiranga.com.eMotorsport.Repository.UsuarioUserRepository;
 import SENAI.Ipiranga.com.eMotorsport.Service.UsuarioUserService;
 
 @RestController
@@ -26,16 +26,16 @@ import SENAI.Ipiranga.com.eMotorsport.Service.UsuarioUserService;
 @RequestMapping("/usuario")
 public class UsuarioController {
 	@Autowired
-	private UsuarioPilotoRepository repository;
+	private UsuarioUserRepository repository;
 	@Autowired
 	private UsuarioUserService usuarioService;
 	
 	@GetMapping
-	public ResponseEntity<List<UsuarioPiloto>> getAll(){
+	public ResponseEntity<List<UsuarioLogin>> getAll(){
 		return ResponseEntity.ok(repository.findAll());
 	}
 	@GetMapping("/{id}")
-	public ResponseEntity<UsuarioPiloto> getById (@PathVariable long id){
+	public ResponseEntity<UsuarioLogin> getById (@PathVariable long id){
 		return repository.findById(id).map(resp->ResponseEntity.ok(resp))
 				.orElse(ResponseEntity.notFound().build());
 	}
@@ -49,7 +49,7 @@ public class UsuarioController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.cadastrarUsuarioPiloto(usuario));
 	}
 	@PutMapping
-	public ResponseEntity<UsuarioPiloto> put(@RequestBody UsuarioPiloto usuario){
+	public ResponseEntity<UsuarioLogin> put(@RequestBody UsuarioLogin usuario){
 		return ResponseEntity.ok(repository.save(usuario));
 	}
 	@DeleteMapping("{id}")
